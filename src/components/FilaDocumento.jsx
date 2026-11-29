@@ -1,15 +1,6 @@
-
 import EtiquetaEstado from './EtiquetaEstado.jsx'
-import {
-  trabajadorPorId,
-  fechaCorta,
-  estadoDocumento
-} from '../utils/documentos.js'
 
-export default function FilaDocumento({ documento, hoy }) {
-  const trabajador = trabajadorPorId(documento.trabajadorId)
-  const estado = estadoDocumento(documento, hoy)
-
+export default function FilaDocumento({ documento, trabajador, estado, fecha }) {
   return (
     <li>
       <span
@@ -19,13 +10,13 @@ export default function FilaDocumento({ documento, hoy }) {
           color: 'var(--color-sobre-primario)'
         }}
       >
-        {trabajador.nombre[0]}
+        {trabajador?.nombre?.[0] ?? '?'}
       </span>
 
       <div className="crece enlace-fila">
         <h3>{documento.nombre}</h3>
         <p className="card-meta">
-          {trabajador.nombre} · {documento.tipo} · caduca el {fechaCorta(documento.caduca)}
+          {trabajador?.nombre ?? 'Trabajador desconocido'} · {documento.tipo} · caduca el {fecha}
         </p>
       </div>
 
