@@ -3,10 +3,11 @@ import { DOCUMENTOS } from '../data/datos.js'
 import ListaDocumentos from '../components/ListaDocumentos.jsx'
 import { filtrarPorEstado } from '../utils/documentos.js'
 import Chips from '../components/Chips.jsx'
+import { hoyLocal } from '../utils/fechas.js'
 
 export default function Inicio() {
     const [filtro, setFiltro] = useState('Todos')
-    const hoy = new Date().toISOString().slice(0, 10)
+    const hoy = hoyLocal()
    const documentosFiltrados=filtrarPorEstado(DOCUMENTOS, filtro, hoy) 
     return(
           
