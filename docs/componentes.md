@@ -84,4 +84,69 @@ La pantalla debe mostrar los documentos y permitir filtrarlos por:
 - Caducado
 
 
+## Sprint 2 — Ficha individual del documento (A2)
+
+### Objetivo
+
+Crear una pantalla que permita consultar la información
+de un documento seleccionado desde su identificador.
+
+### Custom hook useDocumento
+
+Archivo: `src/hooks/useDocumento.js`
+
+- Obtiene el ID de la URL mediante useParams().
+- Convierte el ID a número.
+- Busca el documento mediante find().
+- Obtiene el trabajador asociado.
+- Filtra los proyectos relacionados con el trabajador.
+- Calcula el estado y la fecha del documento.
+- No realiza nuevas peticiones a la API.
+
+### Pantalla Documento
+
+Archivo: `src/pages/Documento.jsx`
+
+Props:
+- documentos
+- trabajadores
+- proyectos
+- hoy
+- cargando
+
+La pantalla muestra:
+- Nombre y tipo del documento.
+- Estado y fecha de caducidad.
+- Nombre y puesto del trabajador.
+- Proyectos relacionados.
+- Enlace para volver al listado.
+
+### Casos especiales
+
+- Cargando: muestra un mensaje de carga.
+- Documento inexistente: muestra un mensaje y un enlace de vuelta.
+- Trabajador inexistente: muestra "Trabajador desconocido".
+- Sin proyectos relacionados: muestra un mensaje informativo.
+
+### Navegación
+
+Ruta prevista: `/documento/:id`
+
+Se utiliza React Router mediante useParams y Link.
+
+La configuración de las rutas en App.jsx corresponde
+a la integración del equipo.
+
+### Comprobaciones
+
+- ESLint: sin errores.
+- Build: compilación correcta.
+- Corregido el enlace de vuelta solicitado en el PR #24.
+
+### Pendiente
+
+- Comprobar la navegación con las rutas integradas.
+- Verificar el funcionamiento con datos reales de la API.
+- Obtener la aprobación final del PR #24.
+
 
