@@ -1,35 +1,24 @@
-
+import { Link } from 'react-router'
 import EtiquetaEstado from './EtiquetaEstado.jsx'
-import {
-  trabajadorPorId,
-  fechaCorta,
-  estadoDocumento
-} from '../utils/documentos.js'
 
-export default function FilaDocumento({ documento, hoy }) {
-  const trabajador = trabajadorPorId(documento.trabajadorId)
-  const estado = estadoDocumento(documento, hoy)
-
+export default function FilaDocumento({ documento, trabajador, estado, fecha }) {
   return (
-    <li>
-      <span
-        className="avatar"
-        style={{
-          background: 'var(--color-primario)',
-          color: 'var(--color-sobre-primario)'
-        }}
-      >
-        {trabajador.nombre[0]}
-      </span>
+<li>
+<span className="avatar avatar-documento">
+  {trabajador?.nombre?.[0] ?? '?'}
+</span>
 
-      <div className="crece enlace-fila">
+      <Link
+        to={`/documento/${documento.id}`}
+        className="crece enlace-fila"
+      >
         <h3>{documento.nombre}</h3>
         <p className="card-meta">
-          {trabajador.nombre} · {documento.tipo} · caduca el {fechaCorta(documento.caduca)}
+          {trabajador?.nombre ?? 'Trabajador desconocido'} · {documento.tipo} · caduca el {fecha}
         </p>
-      </div>
+      </Link>
 
       <EtiquetaEstado estado={estado} />
-    </li>
+</li>
   )
 }
