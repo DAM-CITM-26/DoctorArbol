@@ -3,16 +3,19 @@ import Layout from './components/Layout.jsx'
 import Vacio from './components/Vacio.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Proyectos from './pages/Proyectos.jsx'
+import Documento from './pages/Documento.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 import { useDatos } from './hooks/useDatos.js'
 
 function App() {
-   const { documentos, trabajadores, proyectos, hoy } = useDatos()
-   
+  // Los datos se piden una sola vez, aquí en App
+  const { documentos, trabajadores, proyectos, hoy, cargando, error, reintentar } = useDatos()
+
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route element={<Layout cargando={cargando} error={error} reintentar={reintentar} />}>
         <Route index element={<Inicio documentos={documentos} trabajadores={trabajadores} hoy={hoy} />} />
+        <Route path="documento/:id" element={<Documento documentos={documentos} trabajadores={trabajadores} proyectos={proyectos} hoy={hoy} cargando={cargando} />} />
         <Route path="proyectos" element={<Proyectos proyectos={proyectos} documentos={documentos} hoy={hoy} />} />
         <Route path="misdocs" element={<Vacio icono="👷" texto="Mis documentos llegará en el Sprint 3" />} />
         <Route path="*" element={<NoEncontrado />} />
