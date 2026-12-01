@@ -17,8 +17,18 @@ export default function Documento({ documentos, trabajadores, proyectos, hoy, ca
     return <p role="status">Cargando documento...</p>
   }
 
+  
+
   if (!documento) {
-    return <Vacio icono="📄" texto="Documento no encontrado" />
+    return (
+      <section className="seccion stack">
+        <Vacio icono="📄" texto="Documento no encontrado" />
+
+        <Link to="/" className="enlace-fila">
+          ← Volver a documentos
+        </Link>
+      </section>
+    )
   }
 
   return (
