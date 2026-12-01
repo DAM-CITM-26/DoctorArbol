@@ -121,9 +121,9 @@ sin estar dentro de results.
 
 ### Adaptación de los datos
 
-El archivo src/data/api.js será responsable de
-realizar las peticiones y convertir los datos
-externos al modelo interno de Doctor Árbol.
+El archivo `src/data/api.js` realiza las peticiones
+y convierte los datos externos al modelo interno
+de Doctor Árbol.
 
 #### Trabajador
 
@@ -178,10 +178,10 @@ conservando la fecha indicada en el dato recibido.
 La API permite simular un error de servidor añadiendo
 el parámetro ?fail=1 a una petición.
 
-El custom hook de datos gestionará la carga,
-los errores y el reintento.
+El custom hook `useDatos()` gestiona la carga,
+los errores y los reintentos de las peticiones.
 
-Las pantallas recibirán los datos ya adaptados
+Los componentes reciben los datos ya adaptados
 mediante props.
 
 ### Comprobación de la API (28/11/2026)
@@ -198,3 +198,59 @@ page y limit correctamente.
 
 No es necesario implementar paginación en el
 Sprint 2 con el conjunto de datos actual.
+
+
+### Custom hook useDatos
+
+Archivo: `src/hooks/useDatos.js`
+
+Centraliza la obtención y gestión de los datos
+de la aplicación.
+
+| Estado | Responsabilidad |
+| --- | --- |
+| trabajadores | Colección de trabajadores |
+| documentos | Colección de documentos |
+| proyectos | Colección de proyectos |
+| cargando | Estado de carga |
+| error | Mensaje de error |
+| intento | Control de los reintentos |
+
+Las tres peticiones se realizan en paralelo
+mediante `Promise.all()` dentro de `useEffect()`.
+
+La función `reintentar()` incrementa el estado
+intento y provoca una nueva ejecución del efecto.
+
+La función de limpieza del efecto evita actualizar
+los estados desde efectos que ya no están activos.
+
+El hook se ejecuta desde App.jsx, que distribuye
+los datos mediante props a las pantallas.
+
+### Fecha local
+
+Archivo: `src/utils/fechas.js`
+
+La función `hoyLocal()` devuelve la fecha local
+en formato AAAA-MM-DD, evitando las diferencias
+horarias que puede provocar el uso de toISOString().
+
+Esta fecha se obtiene desde useDatos() y se utiliza
+para calcular el estado de caducidad de los documentos.
+
+### Comprobaciones del custom hook
+
+- Carga de las tres colecciones de la API.
+- Adaptación de los datos al modelo interno.
+- Estado de carga.
+- Simulación de errores mediante ?fail=1.
+- Error de conexión y reintento.
+- Obtención de la fecha local.
+- ESLint y build sin errores.
+
+### Referencias del desarrollo
+
+- Modelo de datos: PR #16.
+- Adaptador API: PR #17.
+- Custom hook y fecha local: PR #18.
