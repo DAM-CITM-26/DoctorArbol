@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import EtiquetaEstado from './EtiquetaEstado.jsx'
 
 export default function FilaDocumento({ documento, trabajador, estado, fecha }) {
@@ -13,12 +14,15 @@ export default function FilaDocumento({ documento, trabajador, estado, fecha }) 
         {trabajador?.nombre?.[0] ?? '?'}
       </span>
 
-      <div className="crece enlace-fila">
+      <Link
+        to={`/documento/${documento.id}`}
+        className="crece enlace-fila"
+      >
         <h3>{documento.nombre}</h3>
         <p className="card-meta">
           {trabajador?.nombre ?? 'Trabajador desconocido'} · {documento.tipo} · caduca el {fecha}
         </p>
-      </div>
+      </Link>
 
       <EtiquetaEstado estado={estado} />
     </li>
