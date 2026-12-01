@@ -84,4 +84,59 @@ La pantalla debe mostrar los documentos y permitir filtrarlos por:
 - Caducado
 
 
+## Sprint 2 — Refactor Documentos
+
+### Objetivo
+
+Separar la lógica de la pantalla Documentos de los componentes
+visuales y preparar la integración con los datos de la API.
+
+### Custom hook useDocumentos
+
+Archivo: `src/hooks/useDocumentos.js`
+
+- Gestiona el filtro seleccionado mediante useState.
+- Filtra los documentos según su estado.
+- Prepara las filas con documento, trabajador, estado y fecha.
+- No realiza peticiones a la API ni utiliza useEffect.
+
+### Componentes actualizados
+
+| Componente | Props |
+| --- | --- |
+| Inicio | documentos, trabajadores, hoy |
+| ListaDocumentos | filas, vacio |
+| FilaDocumento | documento, trabajador, estado, fecha |
+
+Inicio utiliza useDocumentos y pasa las filas preparadas
+a ListaDocumentos.
+
+FilaDocumento utiliza Link de React Router para navegar
+a `/documento/:id`.
+
+Los estilos del avatar se han trasladado a la clase
+CSS `avatar-documento`.
+
+### Funciones de lógica
+
+`trabajadorPorId(id, trabajadores)` recibe los trabajadores
+por parámetro y no depende de los datos locales.
+
+### Comprobaciones
+
+- ESLint: sin errores.
+- Build: correcto.
+- Filtros con la API: 28 documentos.
+- Válidos: 16.
+- Por caducar: 8.
+- Caducados: 4.
+- Lista vacía: comprobada.
+- Trabajador inexistente: comprobado.
+
+### Pendiente de integración
+
+Comprobar visualmente los filtros, el contador y la
+navegación cuando App.jsx distribuya los datos de la API
+y estén configuradas las rutas.
+
 

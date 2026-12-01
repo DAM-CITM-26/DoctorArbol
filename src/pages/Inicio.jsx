@@ -1,20 +1,27 @@
-import { useState } from 'react'
-import { DOCUMENTOS } from '../data/datos.js'
-import ListaDocumentos from '../components/ListaDocumentos.jsx'
-import { filtrarPorEstado } from '../utils/documentos.js'
-import Chips from '../components/Chips.jsx'
-import { hoyLocal } from '../utils/fechas.js'
 
-export default function Inicio() {
-    const [filtro, setFiltro] = useState('Todos')
-    const hoy = hoyLocal()
-   const documentosFiltrados=filtrarPorEstado(DOCUMENTOS, filtro, hoy) 
-    return(
-          
-        <section className="seccion stack">
-            <Chips opciones={['Todos', 'Válido', 'Por caducar','Caducado']} valor={filtro} onCambio={setFiltro} />
-            <p className="card-meta">{documentosFiltrados.length} documentos</p>
-            <ListaDocumentos  documentos={documentosFiltrados} hoy={hoy} vacio="No hay documentos en este estado" />
-        </section>
-        
-    )}
+import ListaDocumentos from '../components/ListaDocumentos.jsx'
+import Chips from '../components/Chips.jsx'
+import useDocumentos from '../hooks/useDocumentos.js'
+
+export default function Inicio({ documentos, trabajadores, hoy }) {
+  const { filtro, setFiltro, filas } = useDocumentos(documentos, trabajadores, hoy)
+
+  return (
+    <section className="seccion stack">
+      <Chips
+        opciones={['Todos', 'Válido', 'Por caducar', 'Caducado']}
+        valor={filtro}
+        onCambio={setFiltro}
+      />
+
+      <p className="card-meta">
+        {filas.length} documentos
+      </p>
+
+      <ListaDocumentos
+        filas={filas}
+        vacio="No hay documentos en este estado"
+      />
+    </section>
+  )
+}

@@ -1,4 +1,3 @@
-import { TRABAJADORES } from '../data/datos.js'
 export function diasHasta(fecha, hoy) {
   const unDia = 24 * 60 * 60 * 1000
   const dias = Math.round((new Date(fecha) - new Date(hoy)) / unDia)
@@ -28,6 +27,6 @@ export function filtrarPorEstado(documentos, estado, hoy) {
   return documentos.filter((documento) => estadoDocumento(documento, hoy) === estado)
 }
 
-export function trabajadorPorId(id) {
-  return TRABAJADORES.find((trabajador) => trabajador.id === id)
+export function trabajadorPorId(id, trabajadores) {
+  return trabajadores.find((trabajador) => trabajador.id === id)
 }
