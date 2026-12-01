@@ -1,17 +1,21 @@
+import { Routes, Route } from 'react-router'
+import Layout from './components/Layout.jsx'
+import Vacio from './components/Vacio.jsx'
 import Inicio from './pages/Inicio.jsx'
+import Proyectos from './pages/Proyectos.jsx'
+import { useDatos } from './hooks/useDatos.js'
 
 function App() {
-  
+  const { documentos, proyectos, hoy } = useDatos()
 
   return (
-    <>
-      <header className ="cabecera">
-        <h1>Doctor Arbol</h1>
-      </header>
-      <main>
-        <Inicio />
-      </main>
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Inicio />} />
+        <Route path="proyectos" element={<Proyectos proyectos={proyectos} documentos={documentos} hoy={hoy} />} />
+        <Route path="misdocs" element={<Vacio icono="👷" texto="Mis documentos llegará en el Sprint 3" />} />
+      </Route>
+    </Routes>
   )
 }
 
