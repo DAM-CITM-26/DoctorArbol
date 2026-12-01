@@ -6,12 +6,12 @@ import Proyectos from './pages/Proyectos.jsx'
 import { useDatos } from './hooks/useDatos.js'
 
 function App() {
-  const { documentos, proyectos, hoy } = useDatos()
-
+   const { documentos, trabajadores, proyectos, hoy } = useDatos()
+   
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Inicio />} />
+        <Route index element={<Inicio documentos={documentos} trabajadores={trabajadores} hoy={hoy} />} />
         <Route path="proyectos" element={<Proyectos proyectos={proyectos} documentos={documentos} hoy={hoy} />} />
         <Route path="misdocs" element={<Vacio icono="👷" texto="Mis documentos llegará en el Sprint 3" />} />
       </Route>
