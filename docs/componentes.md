@@ -84,59 +84,69 @@ La pantalla debe mostrar los documentos y permitir filtrarlos por:
 - Caducado
 
 
-## Sprint 2 — Refactor Documentos
+## Sprint 2 — Ficha individual del documento (A2)
 
 ### Objetivo
 
-Separar la lógica de la pantalla Documentos de los componentes
-visuales y preparar la integración con los datos de la API.
+Crear una pantalla que permita consultar la información
+de un documento seleccionado desde su identificador.
 
-### Custom hook useDocumentos
+### Custom hook useDocumento
 
-Archivo: `src/hooks/useDocumentos.js`
+Archivo: `src/hooks/useDocumento.js`
 
-- Gestiona el filtro seleccionado mediante useState.
-- Filtra los documentos según su estado.
-- Prepara las filas con documento, trabajador, estado y fecha.
-- No realiza peticiones a la API ni utiliza useEffect.
+- Obtiene el ID de la URL mediante useParams().
+- Convierte el ID a número.
+- Busca el documento mediante find().
+- Obtiene el trabajador asociado.
+- Filtra los proyectos relacionados con el trabajador.
+- Calcula el estado y la fecha del documento.
+- No realiza nuevas peticiones a la API.
 
-### Componentes actualizados
+### Pantalla Documento
 
-| Componente | Props |
-| --- | --- |
-| Inicio | documentos, trabajadores, hoy |
-| ListaDocumentos | filas, vacio |
-| FilaDocumento | documento, trabajador, estado, fecha |
+Archivo: `src/pages/Documento.jsx`
 
-Inicio utiliza useDocumentos y pasa las filas preparadas
-a ListaDocumentos.
+Props:
+- documentos
+- trabajadores
+- proyectos
+- hoy
+- cargando
 
-FilaDocumento utiliza Link de React Router para navegar
-a `/documento/:id`.
+La pantalla muestra:
+- Nombre y tipo del documento.
+- Estado y fecha de caducidad.
+- Nombre y puesto del trabajador.
+- Proyectos relacionados.
+- Enlace para volver al listado.
 
-Los estilos del avatar se han trasladado a la clase
-CSS `avatar-documento`.
+### Casos especiales
 
-### Funciones de lógica
+- Cargando: muestra un mensaje de carga.
+- Documento inexistente: muestra un mensaje y un enlace de vuelta.
+- Trabajador inexistente: muestra "Trabajador desconocido".
+- Sin proyectos relacionados: muestra un mensaje informativo.
 
-`trabajadorPorId(id, trabajadores)` recibe los trabajadores
-por parámetro y no depende de los datos locales.
+### Navegación
+
+Ruta prevista: `/documento/:id`
+
+Se utiliza React Router mediante useParams y Link.
+
+La configuración de las rutas en App.jsx corresponde
+a la integración del equipo.
 
 ### Comprobaciones
 
 - ESLint: sin errores.
-- Build: correcto.
-- Filtros con la API: 28 documentos.
-- Válidos: 16.
-- Por caducar: 8.
-- Caducados: 4.
-- Lista vacía: comprobada.
-- Trabajador inexistente: comprobado.
+- Build: compilación correcta.
+- Corregido el enlace de vuelta solicitado en el PR #24.
 
-### Pendiente de integración
+### Pendiente
 
-Comprobar visualmente los filtros, el contador y la
-navegación cuando App.jsx distribuya los datos de la API
-y estén configuradas las rutas.
+- Comprobar la navegación con las rutas integradas.
+- Verificar el funcionamiento con datos reales de la API.
+- Obtener la aprobación final del PR #24.
 
 
