@@ -48,8 +48,11 @@ npm run build
 - Pantalla de ruta no encontrada.
 - Gestión de carga, error y reintento.
 
-La integración final de la ficha y los estados de carga
-se realiza en el PR #27.
+La integración final de la ficha, las rutas y los estados de carga
+se realizó en el PR #27.
+
+La pantalla Mis documentos se mantiene como una pantalla
+provisional para su desarrollo en el Sprint 3.
 
 ## API externa
 
@@ -69,7 +72,7 @@ Documentación: https://arbol-fake-api.vercel.app/
 
 - `src/components/`: componentes reutilizables de React.
 - `src/pages/`: pantallas de la aplicación.
-- `src/data/`: acceso a la API, adaptador y datos de ejemplo.
+- `src/data/`: acceso a la API y adaptación de los datos al modelo interno.
 - `src/hooks/`: custom hooks para gestionar datos y lógica.
 - `src/utils/`: funciones de lógica y fechas.
 - `docs/`: documentación técnica del proyecto.
@@ -78,6 +81,7 @@ Documentación: https://arbol-fake-api.vercel.app/
 
 - [Modelo de datos y API](docs/datos.md)
 - [Mapa de componentes](docs/componentes.md)
+- [Árbol de rutas](docs/rutas.md)
 
 ## Enlaces
 
