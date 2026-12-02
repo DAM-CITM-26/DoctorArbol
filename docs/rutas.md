@@ -15,13 +15,13 @@ React Router en modo declarativo. `BrowserRouter` envuelve la app una vez en `sr
 
 ## Qué pantalla pinta cada ruta
 
-| Ruta | Componente | Props que recibe | Autor |
-|---|---|---|---|
-| `/` (index) | `pages/Inicio.jsx` | documentos, trabajadores, hoy | Adrián |
-| `/documento/:id` | `pages/Documento.jsx` | documentos, trabajadores, proyectos, hoy, cargando | Adrián |
-| `/proyectos` | `pages/Proyectos.jsx` | proyectos, documentos, hoy | Jorge |
-| `/misdocs` | `components/Vacio.jsx` | icono, texto | Santiago |
-| `*` | `pages/NoEncontrado.jsx` | — | Santiago |
+| Ruta | Componente | Props que recibe |
+|---|---|---|
+| `/` (index) | `pages/Inicio.jsx` | documentos, trabajadores, hoy |
+| `/documento/:id` | `pages/Documento.jsx` | documentos, trabajadores, proyectos, hoy, cargando |
+| `/proyectos` | `pages/Proyectos.jsx` | proyectos, documentos, hoy |
+| `/misdocs` | `components/Vacio.jsx` | icono, texto |
+| `*` | `pages/NoEncontrado.jsx` | — |
 
 ## Layout y pestañas
 
