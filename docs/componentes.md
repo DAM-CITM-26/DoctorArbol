@@ -150,3 +150,216 @@ a la integración del equipo.
 - Obtener la aprobación final del PR #24.
 
 
+## Sprint 2 — Mapa actualizado de componentes
+
+### Objetivo
+
+En el Sprint 2 se amplía la estructura de Doctor Árbol
+para incorporar la navegación entre pantallas, la carga
+de datos desde una API, la ficha individual de documentos
+y el listado de proyectos.
+
+La aplicación separa la obtención de datos, la lógica
+y los componentes visuales.
+
+### Componentes nuevos
+
+| Componente | Archivo | Props | Responsabilidad |
+| --- | --- | --- | --- |
+| Layout | `src/components/Layout.jsx` | `cargando`, `error`, `reintentar` | Muestra la cabecera, el contenido de la ruta activa y las pestañas de navegación. |
+| Navegacion | `src/components/Navegacion.jsx` | Ninguna | Genera las pestañas con `NavLink` y marca la ruta activa. |
+| NoEncontrado | `src/pages/NoEncontrado.jsx` | Ninguna | Muestra un mensaje y un enlace de regreso cuando la ruta no existe. |
+| Documento | `src/pages/Documento.jsx` | `documentos`, `trabajadores`, `proyectos`, `hoy`, `cargando` | Muestra la ficha individual de un documento. |
+| Proyectos | `src/pages/Proyectos.jsx` | `proyectos`, `documentos`, `hoy` | Muestra el listado de proyectos y calcula si tienen la documentación en regla. |
+| TarjetaProyecto | `src/components/TarjetaProyecto.jsx` | `proyecto`, `enRegla` | Muestra el nombre, cliente, número de trabajadores y estado de un proyecto. |
+| EstadoCarga | `src/components/EstadoCarga.jsx` | `cargando`, `error`, `reintentar`, `children` | Gestiona los estados de carga, error y reintento de la API. |
+
+### Navegación con React Router
+
+El componente `App.jsx` define las rutas de la aplicación.
+
+| Ruta | Pantalla |
+| --- | --- |
+| `/` | Inicio, listado de documentos |
+| `/documento/:id` | Documento, ficha individual |
+| `/proyectos` | Proyectos |
+| `/misdocs` | Vacio, funcionalidad prevista para Sprint 3 |
+| `*` | NoEncontrado |
+
+`BrowserRouter` se encuentra en `src/main.jsx`.
+
+`App.jsx` utiliza `Routes` y `Route` para definir
+las pantallas disponibles.
+
+`Layout` utiliza `Outlet` para mostrar el contenido
+de la ruta seleccionada sin repetir la cabecera
+ni la navegación.
+
+`Navegacion` utiliza `NavLink` para identificar
+la pestaña activa sin necesitar un estado propio.
+
+### Jerarquía de componentes
+
+App
+- Layout
+  - EstadoCarga
+    - Outlet (contenido de la ruta activa)
+      - Inicio
+        - Chips
+        - ListaDocumentos
+          - FilaDocumento
+            - EtiquetaEstado
+          - Vacio
+      - Documento
+        - EtiquetaEstado
+        - Vacio (documento inexistente)
+      - Proyectos
+        - TarjetaProyecto
+        - Vacio (sin proyectos)
+      - NoEncontrado
+        - Vacio
+      - Vacio (ruta /misdocs)
+  - Navegacion
+
+La ruta activa determina qué pantalla se muestra
+dentro de `Outlet`.
+
+### Dónde vive el estado de React
+
+El estado se distribuye según la responsabilidad
+de cada funcionalidad.
+
+| Estado | Propietario | Función |
+| --- | --- | --- |
+| `trabajadores` | `useDatos`, utilizado en App | Guarda los trabajadores obtenidos de la API. |
+| `documentos` | `useDatos`, utilizado en App | Guarda los documentos obtenidos de la API. |
+| `proyectos` | `useDatos`, utilizado en App | Guarda los proyectos obtenidos de la API. |
+| `cargando` | `useDatos`, utilizado en App | Indica si se están cargando los datos. |
+| `error` | `useDatos`, utilizado en App | Guarda el error de una petición. |
+| `intento` | `useDatos`, utilizado en App | Permite volver a ejecutar la carga de datos. |
+| `filtro` | `useDocumentos`, utilizado en Inicio | Guarda el filtro seleccionado en la pantalla Documentos. |
+
+### Estado global de la aplicación
+
+Archivo: `src/hooks/useDatos.js`
+
+`useDatos` centraliza los datos compartidos por las pantallas.
+
+Utiliza:
+- `useState` para guardar datos y estados de carga.
+- `useEffect` para realizar las peticiones.
+- `Promise.all` para cargar las tres colecciones en paralelo.
+- `reintentar()` para repetir la carga si se produce un error.
+
+El hook se utiliza una sola vez en `App.jsx`.
+
+`App` distribuye los datos a las pantallas mediante props,
+evitando que cada componente tenga que consultar
+la API por separado.
+
+También obtiene `hoy` mediante `hoyLocal()`,
+para calcular los estados de caducidad.
+
+### Estado local de Documentos
+
+Archivo: `src/hooks/useDocumentos.js`
+
+`useDocumentos` gestiona el estado `filtro`,
+con valor inicial `"Todos"`.
+
+Devuelve:
+- `filtro`
+- `setFiltro`
+- `documentosFiltrados`
+- `filas`
+
+`Inicio.jsx` utiliza este hook y pasa a `Chips`
+el filtro seleccionado y la función `setFiltro`.
+
+Cuando cambia el filtro, React vuelve a renderizar
+el listado con los documentos correspondientes.
+
+Las filas y los documentos filtrados son valores
+calculados a partir de las props y el filtro;
+no se almacenan en estados independientes.
+
+### Ficha individual del documento
+
+Archivo: `src/hooks/useDocumento.js`
+
+`useDocumento` utiliza `useParams()` para obtener
+el identificador del documento desde la URL.
+
+A partir de los datos recibidos calcula:
+- El documento seleccionado.
+- El trabajador asociado.
+- Los proyectos relacionados.
+- El estado de caducidad.
+- La fecha formateada.
+
+No utiliza `useState` ni realiza nuevas peticiones
+a la API.
+
+La pantalla `Documento.jsx` recibe los datos
+desde `App.jsx` mediante props.
+
+Si el documento no existe, muestra el componente
+`Vacio` y un enlace para volver al listado.
+
+### Pantalla Proyectos
+
+Archivo: `src/pages/Proyectos.jsx`
+
+La pantalla recibe proyectos, documentos y fecha
+actual mediante props.
+
+Utiliza la función `proyectoEnRegla()` para calcular
+si cada proyecto tiene su documentación en regla.
+
+Después utiliza `map()` para generar un componente
+`TarjetaProyecto` por cada proyecto.
+
+`TarjetaProyecto` muestra el resultado recibido
+mediante la prop `enRegla`.
+
+Ni `Proyectos` ni `TarjetaProyecto` almacenan
+un estado propio.
+
+### Gestión de carga y errores
+
+Archivo: `src/components/EstadoCarga.jsx`
+
+Este componente recibe los valores `cargando`
+y `error` desde `Layout`, que a su vez los
+recibe desde `App.jsx`.
+
+Su comportamiento es:
+
+- Si `cargando` es true, muestra "Cargando datos…".
+- Si existe `error`, muestra el mensaje y el botón
+  "Reintentar".
+- Si no hay carga ni error, muestra `children`.
+
+El botón de reintento utiliza la función
+`reintentar()` de `useDatos`.
+
+`EstadoCarga` no guarda estados propios:
+únicamente representa la información que recibe.
+
+### Resumen de responsabilidades
+
+- `useDatos`: obtiene y almacena los datos de la API.
+- `App`: configura las rutas y reparte los datos.
+- `Layout`: muestra la estructura común de las pantallas.
+- `Navegacion`: permite cambiar de sección.
+- `EstadoCarga`: muestra los estados de carga y error.
+- `useDocumentos`: gestiona el filtro del listado.
+- `useDocumento`: prepara la información de una ficha.
+- `Inicio`, `Documento` y `Proyectos`: representan pantallas.
+- `FilaDocumento` y `TarjetaProyecto`: representan elementos individuales.
+- `NoEncontrado` y `Vacio`: muestran estados sin contenido.
+
+De esta forma, cada componente tiene una responsabilidad
+concreta y la aplicación evita duplicar la lógica
+de carga de datos y de navegación.
+
