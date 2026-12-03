@@ -48,6 +48,10 @@ Durante el Sprint 2, los datos dejan de obtenerse de
 los arrays locales y pasan a recibirse desde la API
 proporcionada por el profesor.
 
+El archivo `src/data/datos.js`, utilizado durante el Sprint 1
+para almacenar los datos estáticos, se elimina al finalizar
+el Sprint 2, ya que todos los datos proceden de la API externa.
+
 Se mantienen los modelos Trabajador y Documento del
 Sprint 1 y se incorpora el modelo Proyecto.
 
@@ -100,7 +104,11 @@ con CORS abierto y sin necesidad de API key.
 | `/workers` | Trabajadores | Documentos y ficha individual |
 | `/documents` | Documentos | Documentos, ficha individual y Proyectos |
 | `/projects` | Proyectos | Ficha individual y Proyectos |
-| `/documents/:id` | Documento individual | Disponible si se necesita una petición de detalle |
+| `/documents/:id` | Documento individual | Disponible en la API, pero no utilizado en el Sprint 2 |
+
+La ficha individual obtiene el documento mediante su identificador,
+buscando en la colección de documentos previamente cargada.
+No realiza una petición adicional a la API.
 
 Las colecciones devuelven un objeto con esta estructura:
 
@@ -196,8 +204,12 @@ consola del navegador.
 Todas las colecciones devuelven results, total,
 page y limit correctamente.
 
-No es necesario implementar paginación en el
-Sprint 2 con el conjunto de datos actual.
+En el Sprint 2 no se implementa la paginación, ya que todas
+las colecciones caben en la primera página de la API.
+El adaptador devuelve únicamente el array `results`.
+
+Si en futuros sprints alguna colección supera los 50 elementos,
+será necesario ampliar la lógica de obtención de datos.
 
 
 ### Custom hook useDatos
@@ -224,9 +236,22 @@ intento y provoca una nueva ejecución del efecto.
 
 La función de limpieza del efecto evita actualizar
 los estados desde efectos que ya no están activos.
+No cancela las peticiones HTTP, sino que impide que
+sus resultados actualicen los estados de la aplicación.
 
 El hook se ejecuta desde App.jsx, que distribuye
 los datos mediante props a las pantallas.
+
+Los datos se solicitan al montar App y cuando se ejecuta
+la función reintentar(). Cambiar de pantalla no genera
+nuevas peticiones a la API.
+
+Si alguna de las tres peticiones falla, Promise.all()
+rechaza la operación y el hook almacena el mensaje de error.
+
+El componente EstadoCarga, integrado en Layout, muestra
+el estado de carga, el mensaje de error y el botón de
+reintento, manteniendo visible la navegación.
 
 ### Fecha local
 
