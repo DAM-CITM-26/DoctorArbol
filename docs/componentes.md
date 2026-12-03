@@ -325,6 +325,23 @@ mediante la prop `enRegla`.
 Ni `Proyectos` ni `TarjetaProyecto` almacenan
 un estado propio.
 
+#### Lógica de proyectos
+
+Archivo: `src/utils/proyectos.js`
+
+La función `proyectoEnRegla(proyecto, documentos, hoy)`:
+
+- Selecciona con `filter()` los documentos de los trabajadores
+  del proyecto, comprobando su pertenencia con `includes()`.
+- Utiliza `every()` y `estadoDocumento()` para comprobar
+  que ninguno esté caducado.
+- Devuelve `true` si ninguno está caducado y `false`
+  si encuentra alguno caducado.
+- Sin documentos devuelve `true`, siguiendo la referencia.
+
+Es una función pura: recibe los datos por parámetros
+y no modifica los valores recibidos.
+
 ### Gestión de carga y errores
 
 Archivo: `src/components/EstadoCarga.jsx`
