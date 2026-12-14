@@ -8,16 +8,73 @@ import NoEncontrado from './pages/NoEncontrado.jsx'
 import { useDatos } from './hooks/useDatos.js'
 
 function App() {
-  // Los datos se piden una sola vez, aquí en App
-  const { documentos, trabajadores, proyectos, hoy, cargando, error, reintentar } = useDatos()
+  const {
+    documentos,
+    trabajadores,
+    proyectos,
+    hoy,
+    cargando,
+    error,
+    reintentar,
+  } = useDatos()
 
   return (
     <Routes>
-      <Route element={<Layout cargando={cargando} error={error} reintentar={reintentar} />}>
-        <Route index element={<Inicio documentos={documentos} trabajadores={trabajadores} hoy={hoy} />} />
-        <Route path="documento/:id" element={<Documento documentos={documentos} trabajadores={trabajadores} proyectos={proyectos} hoy={hoy} cargando={cargando} />} />
-        <Route path="proyectos" element={<Proyectos proyectos={proyectos} documentos={documentos} hoy={hoy} />} />
-        <Route path="misdocs" element={<Vacio icono="👷" texto="Mis documentos llegará en el Sprint 3" />} />
+      <Route
+        element={
+          <Layout
+            cargando={cargando}
+            error={error}
+            reintentar={reintentar}
+          />
+        }
+      >
+        <Route
+          index
+          element={
+            <Inicio
+              documentos={documentos}
+              trabajadores={trabajadores}
+              hoy={hoy}
+            />
+          }
+        />
+
+        <Route
+          path="documento/:id"
+          element={
+            <Documento
+              documentos={documentos}
+              trabajadores={trabajadores}
+              proyectos={proyectos}
+              hoy={hoy}
+              cargando={cargando}
+            />
+          }
+        />
+
+        <Route
+          path="proyectos"
+          element={
+            <Proyectos
+              proyectos={proyectos}
+              documentos={documentos}
+              trabajadores={trabajadores}
+              hoy={hoy}
+            />
+          }
+        />
+
+        <Route
+          path="misdocs"
+          element={
+            <Vacio
+              icono="👷"
+              texto="Mis documentos llegará en el Sprint 3"
+            />
+          }
+        />
+
         <Route path="*" element={<NoEncontrado />} />
       </Route>
     </Routes>
