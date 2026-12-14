@@ -27,6 +27,10 @@ export default function FormularioProyecto({
       return
     }
 
+    if (!onCrear) {
+      return
+    }
+
     setError('')
 
     onCrear({
@@ -89,7 +93,11 @@ export default function FormularioProyecto({
       )}
 
       <div className={styles.acciones}>
-        <button className={styles.boton} type="submit">
+        <button
+          className={styles.boton}
+          type="submit"
+          disabled={!onCrear}
+        >
           Crear proyecto
         </button>
 
