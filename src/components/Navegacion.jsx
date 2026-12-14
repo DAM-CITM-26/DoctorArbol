@@ -1,24 +1,32 @@
 import { NavLink } from 'react-router'
+import iconoDocumentos from '../assets/iconos/documentos.svg'
+import iconoProyectos from '../assets/iconos/proyectos.svg'
+import iconoMisDocumentos from '../assets/iconos/mis-documentos.svg'
+import styles from './Navegacion.module.css'
 
-// Las pestañas de la referencia, en una constante: se pintan con .map()
 const PESTANAS = [
-  { to: '/', icono: '📄', texto: 'Documentos' },
-  { to: '/proyectos', icono: '🌳', texto: 'Proyectos' },
-  { to: '/misdocs', icono: '👷', texto: 'Mis docs' },
+  { to: '/', icono: iconoDocumentos, texto: 'Documentos' },
+  { to: '/proyectos', icono: iconoProyectos, texto: 'Proyectos' },
+  { to: '/misdocs', icono: iconoMisDocumentos, texto: 'Mis docs' },
 ]
 
 export default function Navegacion() {
   return (
-    <nav className="pestanas" aria-label="Secciones">
+    <nav className={styles.navegacion} aria-label="Secciones">
       {PESTANAS.map((pestana) => (
         <NavLink
           key={pestana.to}
           to={pestana.to}
           end={pestana.to === '/'}
-          className={({ isActive }) => (isActive ? 'activa' : '')}
+          className={({ isActive }) =>
+            `${styles.enlace} ${isActive ? styles.activo : ''}`
+          }
         >
-          <span aria-hidden="true">{pestana.icono}</span>
-          {pestana.texto}
+          <span className={styles.indicador} aria-hidden="true">
+            <img className={styles.icono} src={pestana.icono} alt="" />
+          </span>
+
+          <span className={styles.texto}>{pestana.texto}</span>
         </NavLink>
       ))}
     </nav>
