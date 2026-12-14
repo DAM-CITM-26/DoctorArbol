@@ -380,3 +380,117 @@ De esta forma, cada componente tiene una responsabilidad
 concreta y la aplicación evita duplicar la lógica
 de carga de datos y de navegación.
 
+## Sprint 3 — Context y proyectos guardados
+
+### Objetivo
+
+Gestionar los proyectos creados por el usuario mediante
+un estado compartido con Context y conservarlos mediante
+localStorage.
+
+Se mantiene la arquitectura de obtención de datos
+de la API desarrollada durante el Sprint 2.
+
+### Nuevos archivos
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `src/context/guardados-context.js` | Crea y exporta GuardadosContext mediante createContext. |
+| `src/context/GuardadosProvider.jsx` | Gestiona el estado, la creación de proyectos y la persistencia. |
+
+### GuardadosProvider
+
+El Provider recibe children como prop y proporciona
+el estado compartido a sus componentes descendientes.
+
+| Elemento | Responsabilidad |
+| --- | --- |
+| `proyectosGuardados` | Estado que contiene los proyectos locales. |
+| `setProyectosGuardados` | Actualiza el estado de los proyectos locales. |
+| `recuperarProyectos()` | Recupera y comprueba los datos de localStorage. |
+| `crearProyecto()` | Genera el identificador y añade un nuevo proyecto. |
+| `useEffect()` | Sincroniza los proyectos guardados con localStorage. |
+
+El Context proporciona dos elementos:
+
+- `proyectosGuardados`.
+- `crearProyecto`.
+
+La actualización del estado se realiza mediante la forma
+funcional del setter, creando un nuevo array sin modificar
+directamente el anterior.
+
+### Integración en main.jsx
+
+GuardadosProvider envuelve al componente App para que
+toda la aplicación pueda acceder al Context.
+
+Se conserva StrictMode y la configuración del router.
+
+### Integración en App.jsx
+
+App consume GuardadosContext mediante useContext.
+
+Combina los proyectos de la API con los proyectos locales
+mediante el operador spread.
+
+El resultado, todosLosProyectos, es un valor derivado
+y no se almacena como un estado independiente.
+
+App distribuye los proyectos combinados mediante props
+a las pantallas Documento y Proyectos.
+
+También proporciona la función crearProyecto a Proyectos
+mediante la prop onCrearProyecto.
+
+### Estado compartido y estado local
+
+| Estado | Propietario | Responsabilidad |
+| --- | --- | --- |
+| `proyectos` | useDatos | Proyectos obtenidos de la API. |
+| `proyectosGuardados` | GuardadosProvider | Proyectos creados por el usuario. |
+| `formularioAbierto` | Proyectos | Controla la visibilidad del formulario. |
+
+Context no sustituye las props ni los estados locales
+que ya se utilizaban en los sprints anteriores.
+
+### Jerarquía actualizada
+
+```text
+StrictMode
+  Router
+    GuardadosProvider
+      App
+        Layout
+          EstadoCarga
+            Outlet
+              Inicio
+              Documento
+              Proyectos
+                TarjetaProyecto
+                PanelProyecto
+                  FormularioProyecto
+```
+
+### Flujo de creación de proyectos
+
+1. FormularioProyecto recoge y valida los datos.
+2. Proyectos recibe los datos mediante un callback.
+3. Proyectos ejecuta onCrearProyecto.
+4. GuardadosProvider genera el identificador del proyecto.
+5. Se actualiza el estado proyectosGuardados.
+6. App recibe el nuevo estado mediante Context.
+7. App combina y distribuye los proyectos mediante props.
+8. React actualiza las pantallas correspondientes.
+9. useEffect sincroniza el estado con localStorage.
+
+### Separación de responsabilidades
+
+- FormularioProyecto recoge y valida los datos.
+- Proyectos gestiona la interacción con el formulario.
+- GuardadosProvider gestiona el estado y la persistencia.
+- App combina y distribuye los datos.
+- useDatos mantiene la comunicación con la API.
+
+De esta forma se evita duplicar la lógica de guardado
+y se mantiene la arquitectura existente.
