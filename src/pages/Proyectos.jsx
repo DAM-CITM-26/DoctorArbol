@@ -1,6 +1,7 @@
 import TarjetaProyecto from '../components/TarjetaProyecto.jsx'
 import Vacio from '../components/Vacio.jsx'
 import { proyectoEnRegla } from '../utils/proyectos.js'
+import styles from './Proyectos.module.css'
 
 export default function Proyectos({ proyectos, documentos, hoy }) {
   if (proyectos.length === 0) {
@@ -8,7 +9,7 @@ export default function Proyectos({ proyectos, documentos, hoy }) {
   }
 
   return (
-    <section className="seccion stack">
+    <section className={styles.seccion}>
       {proyectos.map((proyecto) => (
         <TarjetaProyecto
           key={proyecto.id}
