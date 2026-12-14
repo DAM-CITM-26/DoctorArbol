@@ -4,6 +4,7 @@ import Vacio from '../components/Vacio.jsx'
 import FormularioProyecto from '../components/FormularioProyecto.jsx'
 import PanelProyecto from '../components/PanelProyecto.jsx'
 import { proyectoEnRegla } from '../utils/proyectos.js'
+import styles from './Proyectos.module.css'
 
 export default function Proyectos({
   proyectos,
@@ -24,7 +25,7 @@ export default function Proyectos({
   }
 
   return (
-    <section className="seccion stack">
+    <section className={styles.seccion}>
       <button
         className="btn"
         type="button"
