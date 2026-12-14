@@ -1,0 +1,17 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-5);
+}
+
+.trabajador {
+  line-height: 1.5;
+}
+
+.aviso {
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio);
+}

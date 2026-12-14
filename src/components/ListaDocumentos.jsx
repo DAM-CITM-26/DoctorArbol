@@ -1,6 +1,6 @@
-
 import FilaDocumento from './FilaDocumento.jsx'
 import Vacio from './Vacio.jsx'
+import styles from './ListaDocumentos.module.css'
 
 export default function ListaDocumentos({ filas, vacio }) {
   if (filas.length === 0) {
@@ -8,7 +8,7 @@ export default function ListaDocumentos({ filas, vacio }) {
   }
 
   return (
-    <ul className="list">
+    <ul className={styles.lista}>
       {filas.map(({ documento, trabajador, estado, fecha }) => (
         <FilaDocumento
           key={documento.id}

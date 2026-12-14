@@ -1,11 +1,13 @@
+import styles from './Chips.module.css'
+
 export default function Chips({ opciones, valor, onCambio }) {
   return (
-    <div className="chips">
+    <div className={styles.chips}>
       {opciones.map((opcion) => (
         <button
           key={opcion}
           type="button"
-          className={opcion === valor ? 'chip activo' : 'chip'}
+          className={`${styles.chip} ${opcion === valor ? styles.activo : ''}`}
           aria-pressed={opcion === valor}
           onClick={() => onCambio(opcion)}
         >
