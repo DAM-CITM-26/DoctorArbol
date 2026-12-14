@@ -1,10 +1,10 @@
 import { Routes, Route } from 'react-router'
 import Layout from './components/Layout.jsx'
-import Vacio from './components/Vacio.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Proyectos from './pages/Proyectos.jsx'
 import Documento from './pages/Documento.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
+import MisDocumentos from './pages/MisDocumentos.jsx'
 import { useDatos } from './hooks/useDatos.js'
 
 function App() {
@@ -68,11 +68,11 @@ function App() {
         <Route
           path="misdocs"
           element={
-            <Vacio
-              icono="👷"
-              texto="Mis documentos llegará en el Sprint 3"
-            />
-          }
+            <MisDocumentos
+              documentos={documentos}
+              trabajadores={trabajadores}
+              hoy={hoy}
+            />}
         />
 
         <Route path="*" element={<NoEncontrado />} />
