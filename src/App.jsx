@@ -6,6 +6,8 @@ import Proyectos from './pages/Proyectos.jsx'
 import Documento from './pages/Documento.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 import { useDatos } from './hooks/useDatos.js'
+import { useContext } from 'react'
+import { GuardadosContext } from './context/guardados-context.js'
 
 function App() {
   const {
@@ -17,6 +19,15 @@ function App() {
     error,
     reintentar,
   } = useDatos()
+
+  // Recuperamos los proyectos locales y la función de creación
+  const { proyectosGuardados, crearProyecto } = useContext(GuardadosContext)
+
+  // Combinamos los proyectos de la API con los creados por el usuario
+  const todosLosProyectos = [
+    ...proyectos,
+    ...proyectosGuardados
+  ]
 
   return (
     <Routes>
@@ -46,7 +57,7 @@ function App() {
             <Documento
               documentos={documentos}
               trabajadores={trabajadores}
-              proyectos={proyectos}
+              proyectos={todosLosProyectos}
               hoy={hoy}
               cargando={cargando}
             />
@@ -57,10 +68,11 @@ function App() {
           path="proyectos"
           element={
             <Proyectos
-              proyectos={proyectos}
+              proyectos={todosLosProyectos}
               documentos={documentos}
               trabajadores={trabajadores}
               hoy={hoy}
+              onCrearProyecto={crearProyecto}
             />
           }
         />
