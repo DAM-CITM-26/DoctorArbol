@@ -1,20 +1,20 @@
-
-import ListaDocumentos from '../components/ListaDocumentos.jsx'
+﻿import ListaDocumentos from '../components/ListaDocumentos.jsx'
 import Chips from '../components/Chips.jsx'
 import useDocumentos from '../hooks/useDocumentos.js'
+import styles from './Inicio.module.css'
 
 export default function Inicio({ documentos, trabajadores, hoy }) {
   const { filtro, setFiltro, filas } = useDocumentos(documentos, trabajadores, hoy)
 
   return (
-    <section className="seccion stack">
+    <section className={styles.seccion}>
       <Chips
         opciones={['Todos', 'Válido', 'Por caducar', 'Caducado']}
         valor={filtro}
         onCambio={setFiltro}
       />
 
-      <p className="card-meta">
+      <p className={styles.meta}>
         {filas.length} documentos
       </p>
 

@@ -1,8 +1,10 @@
+﻿import styles from './EstadoCarga.module.css'
+
 export default function EstadoCarga({
   cargando,
   error,
   reintentar,
-  children
+  children,
 }) {
   if (cargando) {
     return <p role="status">Cargando datos…</p>
@@ -10,12 +12,12 @@ export default function EstadoCarga({
 
   if (error) {
     return (
-      <div className="stack">
+      <div className={styles.error}>
         <p role="alert">{error}</p>
 
         <button
           type="button"
-          className="btn"
+          className={styles.boton}
           onClick={reintentar}
         >
           Reintentar
