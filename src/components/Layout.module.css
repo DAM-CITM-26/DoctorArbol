@@ -1,0 +1,27 @@
+﻿.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  padding-inline: max(var(--espacio-4), calc((100% - 720px) / 2 + var(--espacio-4)));
+  background: var(--color-fondo);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera h1 {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+.contenido {
+  padding: var(--espacio-4);
+  padding-bottom: calc(var(--alto-pestanas) + var(--espacio-5));
+  max-width: 720px;
+  margin: 0 auto;
+}

@@ -1,0 +1,67 @@
+﻿.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-5);
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #CDB083BF;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #120C14;
+  text-decoration: none;
+}
+
+.volver:focus-visible {
+  outline: 3px solid #120C14;
+  outline-offset: 3px;
+}
+
+.tarjeta {
+  display: block;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  padding: var(--espacio-3);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.proyecto {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}

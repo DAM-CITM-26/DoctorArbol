@@ -1,12 +1,15 @@
-import { Link } from 'react-router'
+﻿import { Link } from 'react-router'
 import Vacio from '../components/Vacio.jsx'
+import styles from './NoEncontrado.module.css'
 
-// Se ve cuando la dirección no existe
 export default function NoEncontrado() {
   return (
-    <section className="seccion stack">
+    <section className={styles.seccion}>
       <Vacio icono="🌳" texto="Esta página no existe" />
-        <Link to="/" className="enlace-fila">← Volver a documentos</Link>
+
+      <Link to="/" className={styles.enlace}>
+        ← Volver a documentos
+      </Link>
     </section>
   )
 }

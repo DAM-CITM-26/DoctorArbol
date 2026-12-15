@@ -2,6 +2,8 @@
 import useDocumento from '../hooks/useDocumento.js'
 import EtiquetaEstado from '../components/EtiquetaEstado.jsx'
 import Vacio from '../components/Vacio.jsx'
+import styles from './Documento.module.css'
+import iconoVolver from '../assets/iconos/volver.svg'
 
 export default function Documento({
   documentos,
@@ -21,12 +23,21 @@ export default function Documento({
   } = useDocumento(documentos, trabajadores, proyectos, hoy)
 
   const desdeMisDocumentos = ubicacion.state?.origen === '/misdocs'
-
   const rutaVolver = desdeMisDocumentos ? '/misdocs' : '/'
-
   const textoVolver = desdeMisDocumentos
-    ? '← Volver a mis documentos'
-    : '← Volver a documentos'
+    ? 'Volver a mis documentos'
+    : 'Volver a documentos'
+
+  const enlaceVolver = (
+    <Link
+      to={rutaVolver}
+      className={styles.volver}
+      aria-label={textoVolver}
+      title={textoVolver}
+    >
+      <img src={iconoVolver} alt="" aria-hidden="true" />
+    </Link>
+  )
 
   if (cargando) {
     return <p role="status">Cargando documento...</p>
@@ -34,24 +45,19 @@ export default function Documento({
 
   if (!documento) {
     return (
-      <section className="seccion stack">
+      <section className={styles.seccion}>
+        {enlaceVolver}
         <Vacio icono="📄" texto="Documento no encontrado" />
-
-        <Link to={rutaVolver} className="enlace-fila">
-          {textoVolver}
-        </Link>
       </section>
     )
   }
 
   return (
-    <section className="seccion stack">
-      <Link to={rutaVolver} className="enlace-fila">
-        {textoVolver}
-      </Link>
+    <section className={styles.seccion}>
+      {enlaceVolver}
 
-      <article className="card">
-        <div className="card-cuerpo stack">
+      <article className={styles.tarjeta}>
+        <div className={styles.cuerpo}>
           <h2>{documento.nombre}</h2>
 
           <EtiquetaEstado estado={estado} />
@@ -71,14 +77,14 @@ export default function Documento({
       <h2>Proyectos relacionados</h2>
 
       {proyectosRelacionados.length === 0 ? (
-        <p className="card-meta">Sin proyectos relacionados</p>
+        <p className={styles.meta}>Sin proyectos relacionados</p>
       ) : (
-        <ul className="list">
+        <ul className={styles.lista}>
           {proyectosRelacionados.map((proyecto) => (
-            <li key={proyecto.id}>
+            <li key={proyecto.id} className={styles.proyecto}>
               <div>
                 <h3>{proyecto.nombre}</h3>
-                <p className="card-meta">{proyecto.cliente}</p>
+                <p className={styles.meta}>{proyecto.cliente}</p>
               </div>
             </li>
           ))}

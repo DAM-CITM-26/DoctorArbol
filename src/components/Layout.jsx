@@ -1,19 +1,21 @@
-import { Outlet } from 'react-router'
+﻿import { Outlet } from 'react-router'
 import Navegacion from './Navegacion.jsx'
 import EstadoCarga from './EstadoCarga.jsx'
+import styles from './Layout.module.css'
 
-// El marco que sale igual en todas las pantallas: cabecera, hueco y pestañas
 export default function Layout({ cargando, error, reintentar }) {
   return (
     <>
-      <header className="cabecera">
+      <header className={styles.cabecera}>
         <h1>Doctor Árbol</h1>
       </header>
-      <main>
+
+      <main className={styles.contenido}>
         <EstadoCarga cargando={cargando} error={error} reintentar={reintentar}>
           <Outlet />
         </EstadoCarga>
       </main>
+
       <Navegacion />
     </>
   )
