@@ -1,79 +1,124 @@
-.formulario {
+﻿.formulario {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 20px;
+}
+
+.formulario h2 {
+  margin: 0;
+  font-family: 'Oswald', Arial, sans-serif;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
 }
 
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
 }
 
 .entrada {
+  box-sizing: border-box;
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #6F666F;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #120C14;
   font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
 }
 
 .trabajadores {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 8px;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: none;
 }
 
+.trabajadores legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
 .opcion {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 12px;
   min-height: 44px;
+  font-size: 14px;
+  line-height: 20px;
   cursor: pointer;
 }
 
 .casilla {
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: var(--color-primario);
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #120C14;
 }
 
 .acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .boton {
+  flex: 1 1 140px;
   min-height: 44px;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--color-primario);
-  border-radius: var(--radio);
-  background: var(--color-primario);
-  color: var(--color-sobre-primario);
+  padding: 12px 16px;
+  border: 1px solid #82CADB;
+  border-radius: 12px;
+  background: #82CADB;
+  color: #120C14;
+  box-shadow: 0 3px 10px rgb(18 13 20 / 7%);
   font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .secundario {
-  background: transparent;
-  color: var(--color-texto);
+  border-color: #8A714C;
+  background: #FFFFFF;
+  color: #120C14;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .entrada:focus-visible,
 .casilla:focus-visible,
 .boton:focus-visible {
-  outline: 3px solid var(--color-acento);
+  outline: 3px solid #120C14;
   outline-offset: 3px;
 }
 
 .error {
   margin: 0;
-  color: var(--color-texto);
+  padding: 12px;
+  border: 1px solid #7E2626;
+  border-radius: 10px;
+  background: #F3DADA;
+  color: #7E2626;
+  font-size: 14px;
+  line-height: 20px;
 }

@@ -1,3 +1,19 @@
+﻿@font-face {
+  font-family: 'Oswald';
+  src: url('./assets/fuentes/Oswald.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fuentes/Roboto.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* ─────────────────────────────────────────────────────────────
    ESTILOS DE LA REFERENCIA
    1. Tokens: los valores de vuestro Style Guide, como variables.
@@ -9,25 +25,25 @@
 
 /* 1. TOKENS (los de vuestro Style Guide) */
 :root {
-  --color-primario: #CDB083;
+  --color-primario: #82CADB;
   --color-sobre-primario: #120C14;
   --color-acento: #82CADB;
-  --color-fondo: #120C14;
-  --color-superficie: #1F1822;
-  --color-texto: #F3EEE6;
-  --color-texto-suave: #B8AEA4;
-  --color-borde: #3A2F3D;
+  --color-fondo: #FFFFFF;
+  --color-superficie: #FFFFFF;
+  --color-texto: #120C14;
+  --color-texto-suave: #6F666F;
+  --color-borde: #CDB083;
   --color-peligro: #B23A3A;
 
-  --fuente: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fuente-titulos: 'Oswald', 'Archivo', system-ui, sans-serif;
+  --fuente: 'Roboto', Arial, sans-serif;
+  --fuente-titulos: 'Oswald', Arial, sans-serif;
   --radio: 12px;
   --espacio-1: 4px;
   --espacio-2: 8px;
   --espacio-3: 12px;
   --espacio-4: 16px;
   --espacio-5: 24px;
-  --alto-pestanas: 64px;
+  --alto-pestanas: 72px;
 }
 
 * { box-sizing: border-box; }
@@ -63,7 +79,12 @@ img { max-width: 100%; display: block; }
   background: var(--color-fondo);
   border-bottom: 1px solid var(--color-borde);
 }
-.cabecera h1 { font-size: 1.4rem; }
+.cabecera h1 {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
 
 /* El contenido: el scroll vertical lo hace el navegador solo.
    El padding de abajo evita que la barra fija tape lo último. */

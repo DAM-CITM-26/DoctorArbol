@@ -1,31 +1,44 @@
-
-import { Link } from 'react-router'
+﻿import { Link, useLocation } from 'react-router'
 import useDocumento from '../hooks/useDocumento.js'
 import EtiquetaEstado from '../components/EtiquetaEstado.jsx'
 import Vacio from '../components/Vacio.jsx'
 
-export default function Documento({ documentos, trabajadores, proyectos, hoy, cargando }) {
+export default function Documento({
+  documentos,
+  trabajadores,
+  proyectos,
+  hoy,
+  cargando,
+}) {
+  const ubicacion = useLocation()
+
   const {
     documento,
     trabajador,
     proyectosRelacionados,
     estado,
-    fecha
+    fecha,
   } = useDocumento(documentos, trabajadores, proyectos, hoy)
+
+  const desdeMisDocumentos = ubicacion.state?.origen === '/misdocs'
+
+  const rutaVolver = desdeMisDocumentos ? '/misdocs' : '/'
+
+  const textoVolver = desdeMisDocumentos
+    ? '← Volver a mis documentos'
+    : '← Volver a documentos'
 
   if (cargando) {
     return <p role="status">Cargando documento...</p>
   }
-
-  
 
   if (!documento) {
     return (
       <section className="seccion stack">
         <Vacio icono="📄" texto="Documento no encontrado" />
 
-        <Link to="/" className="enlace-fila">
-          ← Volver a documentos
+        <Link to={rutaVolver} className="enlace-fila">
+          {textoVolver}
         </Link>
       </section>
     )
@@ -33,8 +46,8 @@ export default function Documento({ documentos, trabajadores, proyectos, hoy, ca
 
   return (
     <section className="seccion stack">
-      <Link to="/" className="enlace-fila">
-        ← Volver a documentos
+      <Link to={rutaVolver} className="enlace-fila">
+        {textoVolver}
       </Link>
 
       <article className="card">
