@@ -279,3 +279,94 @@ para calcular el estado de caducidad de los documentos.
 - Modelo de datos: PR #16.
 - Adaptador API: PR #17.
 - Custom hook y fecha local: PR #18.
+
+## Sprint 3 · Proyectos guardados y persistencia
+
+Durante el Sprint 3 se incorpora la posibilidad de crear
+proyectos y almacenarlos localmente mediante localStorage.
+
+Se mantiene la API externa como fuente de los datos
+del profesor, sin realizar modificaciones sobre ella.
+
+### Modelo de proyecto local
+
+Los proyectos creados por el usuario mantienen la misma
+estructura que los proyectos de la API.
+
+| Campo | Tipo | Ejemplo |
+| --- | --- | --- |
+| `id` | Cadena de texto | `local-1797278142766` |
+| `nombre` | Cadena de texto | `Remodelacion Parque Piera` |
+| `cliente` | Cadena de texto | `Ayuntamiento de Piera` |
+| `trabajadores` | Array de números enteros | `[1, 3, 5, 8]` |
+
+```json
+{
+  "id": "local-1797278142766",
+  "nombre": "Remodelacion Parque Piera",
+  "cliente": "Ayuntamiento de Piera",
+  "trabajadores": [1, 3, 5, 8]
+}
+```
+
+Los identificadores locales se generan mediante Date.now()
+y el prefijo local-, para diferenciarlos de los identificadores
+numéricos procedentes de la API.
+
+### Origen de los datos
+
+| Datos | Procedencia | Responsable |
+| --- | --- | --- |
+| Trabajadores | API externa | useDatos |
+| Documentos | API externa | useDatos |
+| Proyectos externos | API externa | useDatos |
+| Proyectos locales | Usuario | GuardadosProvider |
+
+Los proyectos externos y locales se mantienen separados.
+
+App.jsx combina ambos arrays para distribuir todos los
+proyectos a las pantallas Documento y Proyectos.
+
+El listado combinado es información derivada y no
+se almacena en un estado independiente.
+
+### Persistencia mediante localStorage
+
+Archivo: `src/context/GuardadosProvider.jsx`
+
+Clave de almacenamiento: `doctor-arbol-proyectos`.
+
+La función recuperarProyectos() obtiene los datos guardados
+mediante localStorage.getItem() y JSON.parse().
+
+El estado se inicializa mediante una función para evitar
+leer localStorage en cada renderizado.
+
+Cuando cambia el estado proyectosGuardados, useEffect
+sincroniza los datos con localStorage mediante JSON.stringify()
+y localStorage.setItem().
+
+Solo se almacenan los proyectos creados por el usuario,
+sin duplicar los datos procedentes de la API.
+
+### Gestión de errores
+
+- Si no existen datos guardados, se devuelve un array vacío.
+- Si el JSON es incorrecto, try/catch evita que la aplicación falle.
+- Si el JSON recuperado no es un array, se devuelve un array vacío.
+- Si se produce un error de escritura, se informa en la consola.
+
+La persistencia es local al navegador y no sincroniza
+automáticamente los proyectos entre dispositivos.
+
+### Comprobaciones realizadas
+
+- Creación de proyectos.
+- Conservación de los proyectos anteriores.
+- Almacenamiento de los datos en localStorage.
+- Persistencia al recargar la página.
+- Persistencia al cerrar y volver a abrir el navegador.
+- Recuperación de proyectos guardados.
+- Ausencia de datos almacenados.
+- JSON incorrecto.
+- JSON válido que no es un array.
