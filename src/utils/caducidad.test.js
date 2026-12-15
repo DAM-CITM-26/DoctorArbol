@@ -54,5 +54,10 @@ describe('estadoDocumento - Joel', () => {
     const documento = { caduca: '2027-01-15' }
 
     expect(estadoDocumento(documento, hoy)).toBe('Válido')
-  })
+  
+    it('devuelve Sin verificar cuando falta la fecha de caducidad', () => {
+        expect(estadoDocumento({ caduca: null }, '2026-12-15'))
+            .toBe('Sin verificar')})
+    })
 })
+

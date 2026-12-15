@@ -32,7 +32,7 @@ export default function FilaDocumento({
           {' · '}
           {documento.tipo}
           {' · '}
-          caduca el {fecha}
+         {documento.caduca ? `caduca el ${fecha}` : 'Fecha no disponible'}
         </p>
       </Link>
 

@@ -12,13 +12,14 @@ async function pedirLista(coleccion) {
     return datos.results
 }
 function aTrabajador(trabajadorApi) {
+   
     return {
         id: trabajadorApi.id,
-        nombre: `${trabajadorApi.first_name} ${trabajadorApi.last_name}`,
-        puesto: trabajadorApi.job_title,
-       
+        nombre: `${trabajadorApi.first_name ?? ''} ${trabajadorApi.last_name ?? ''}`.trim() || 'Nombre no disponible',
+        puesto: trabajadorApi.job_title ?? 'Puesto no disponible'
     }
 }
+
 export async function obtenerTrabajadores() {
     const trabajadores = await pedirLista('workers')
 
@@ -30,12 +31,13 @@ const TIPOS = {
     certification: 'Acreditación'
 }
 function aDocumento(documentoApi) {
+ 
     return {
         id: documentoApi.id,
-        nombre: documentoApi.title,
-        tipo: TIPOS[documentoApi.category],
+        nombre: documentoApi.title ?? 'Nombre no disponible',
+        tipo: TIPOS[documentoApi.category] ?? 'Categoría no disponible',
         trabajadorId: documentoApi.worker_id,
-        caduca: documentoApi.expires_at.slice(0, 10)
+        caduca: documentoApi.expires_at?.slice(0, 10) ?? null
     }
 }
 export async function obtenerDocumentos() {
@@ -44,13 +46,15 @@ export async function obtenerDocumentos() {
     return documentos.map(documento => aDocumento(documento))
 }
 function aProyecto(proyectoApi) {
+    
     return {
         id: proyectoApi.id,
-        nombre: proyectoApi.name,
-        cliente: proyectoApi.client.name,
+        nombre: proyectoApi.name ?? 'Nombre no disponible',
+        cliente: proyectoApi.client?.name ?? 'Cliente no disponible',
         trabajadores: proyectoApi.team.map(trabajador => trabajador.worker_id)
     }
 }
+
 export async function obtenerProyectos() {
     const proyectos = await pedirLista('projects')
 
