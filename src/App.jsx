@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router'
+import { Routes, Route, useLocation } from 'react-router'
 import Layout from './components/Layout.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Proyectos from './pages/Proyectos.jsx'
@@ -10,6 +10,14 @@ import { useContext } from 'react'
 import { GuardadosContext } from './context/guardados-context.js'
 
 function App() {
+   // Comprobamos si la ruta actual necesita datos de la API
+  const { pathname } = useLocation()
+
+  const necesitaDatos =
+    pathname === '/' ||
+    pathname === '/proyectos' ||
+    pathname === '/misdocs' ||
+    pathname.startsWith('/documento/')
   const {
     documentos,
     trabajadores,
@@ -18,8 +26,12 @@ function App() {
     cargando,
     error,
     reintentar,
-  } = useDatos()
+  } = useDatos(necesitaDatos)
 
+ 
+
+  
+ 
   // Recuperamos los proyectos locales y la función de creación
   const { proyectosGuardados, crearProyecto } = useContext(GuardadosContext)
 

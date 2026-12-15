@@ -8,7 +8,7 @@ import {
 
 import { hoyLocal } from '../utils/fechas.js' 
 // Custom hook que centraliza la carga y gestión de los datos de la aplicación.
-export function useDatos() {
+export function useDatos(necesitaDatos = true) {
      // Estados que almacenan los datos adaptados de la API.
     const [trabajadores, setTrabajadores] = useState([])
     const [documentos, setDocumentos] = useState([])
@@ -20,6 +20,8 @@ export function useDatos() {
 
 // Carga los datos al montar el componente y cuando cambia intento.
 useEffect(() => {
+     // Si la ruta no necesita datos, no realizamos peticiones.
+    if (!necesitaDatos) return
     // Permite ignorar respuestas de efectos que ya no están activos.
     let cancelado = false
     async function cargar() {
@@ -65,7 +67,7 @@ useEffect(() => {
 
     }
 
-}, [intento])
+}, [intento, necesitaDatos])
 // Incrementa intento para provocar una nueva ejecución del efecto.
 function reintentar() {
     setIntento(prev => prev + 1)
@@ -77,8 +79,8 @@ return {
     trabajadores,
     documentos,
     proyectos,
-    cargando,
-    error,
+    cargando: necesitaDatos ? cargando : false,
+    error: necesitaDatos ? error : null,
     reintentar,
     hoy
 }
