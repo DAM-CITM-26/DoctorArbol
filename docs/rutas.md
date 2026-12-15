@@ -41,3 +41,17 @@ React Router en modo declarativo. `BrowserRouter` envuelve la app una vez en `sr
 | Dirección inexistente (`/loquesea`) | `NoEncontrado`: «Esta página no existe» y enlace a Documentos |
 | Documento inexistente (`/documento/999`) | La ficha muestra «Documento no encontrado» y enlace para volver |
 | Lista sin resultados | `Vacio` dentro de cada pantalla |
+
+## Sprint 3 — Adaptación a GitHub Pages
+
+Se sustituye BrowserRouter por HashRouter para permitir
+la navegación y la recarga de las pantallas en GitHub Pages.
+
+Las rutas internas de App.jsx se mantienen sin cambios.
+
+También se configura `base: './'` en vite.config.js
+para utilizar rutas relativas en los recursos generados.
+
+La publicación se automatiza mediante GitHub Actions
+con el workflow `.github/workflows/deploy.yml`,
+que se ejecuta al actualizar la rama main.
