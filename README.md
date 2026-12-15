@@ -100,3 +100,4 @@ Documentación: https://arbol-fake-api.vercel.app/
 - Repositorio: https://github.com/DAM-CITM-26/DoctorArbol
 - Trello: https://trello.com/b/ZItGZ0bc
 - Referencia: https://dam-citm-26.github.io/referencias/doctor-arbol/
+- Aplicación publicada: https://dam-citm-26.github.io/DoctorArbol/
