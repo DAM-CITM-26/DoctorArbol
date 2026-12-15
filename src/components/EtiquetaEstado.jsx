@@ -1,13 +1,14 @@
+import styles from './EtiquetaEstado.module.css'
 
 export default function EtiquetaEstado({ estado }) {
   const clases = {
-    'Válido': 'tag-rapida',
-    'Por caducar': 'tag-media',
-    'Caducado': 'tag-larga'
+    'Válido': styles.valido,
+    'Por caducar': styles.porCaducar,
+    'Caducado': styles.caducado
   }
 
   return (
-    <span className={`tag ${clases[estado]}`}>
+    <span className={`${styles.etiqueta} ${clases[estado] ?? ''}`}>
       {estado}
     </span>
   )

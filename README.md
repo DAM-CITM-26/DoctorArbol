@@ -35,6 +35,18 @@ Después, abrir la dirección local que muestra Vite en el navegador.
 npm run lint
 npm run build
 ```
+### Pruebas unitarias
+
+Ejecutar todas las pruebas unitarias:
+
+npm test
+
+Ejecutar las pruebas mostrando el resultado individual de cada una:
+
+npm test -- --reporter=verbose
+
+Las pruebas se realizan con Vitest y los archivos `.test.js`
+se sitúan junto a las funciones que se quieren comprobar.
 
 ## Sprint 2
 
@@ -88,3 +100,4 @@ Documentación: https://arbol-fake-api.vercel.app/
 - Repositorio: https://github.com/DAM-CITM-26/DoctorArbol
 - Trello: https://trello.com/b/ZItGZ0bc
 - Referencia: https://dam-citm-26.github.io/referencias/doctor-arbol/
+- Aplicación publicada: https://dam-citm-26.github.io/DoctorArbol/
