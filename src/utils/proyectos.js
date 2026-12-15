@@ -5,7 +5,8 @@ export function proyectoEnRegla(proyecto, documentos, hoy) {
     proyecto.trabajadores.includes(documento.trabajadorId)
   )
 
-  return documentosDelProyecto.every(
-    (documento) => estadoDocumento(documento, hoy) !== 'Caducado'
-  )
+ return documentosDelProyecto.every((documento) => {
+  const estado = estadoDocumento(documento, hoy)
+  return estado === 'Válido' || estado === 'Por caducar'
+})
 }

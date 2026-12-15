@@ -5,11 +5,13 @@ export function diasHasta(fecha, hoy) {
 }
 
 export function fechaCorta(fecha) {
+  if (!fecha) return 'No disponible'
    const [,mes,dia] = fecha.split('-')
    return `${dia}/${mes}`
 }
 
 export function estadoDocumento(documento, hoy) {
+   if (!documento.caduca) return 'Sin verificar'
   const dias = diasHasta(documento.caduca, hoy)
 
   if (dias < 0) {

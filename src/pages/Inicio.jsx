@@ -9,7 +9,7 @@ export default function Inicio({ documentos, trabajadores, hoy }) {
   return (
     <section className={styles.seccion}>
       <Chips
-        opciones={['Todos', 'Válido', 'Por caducar', 'Caducado']}
+        opciones={['Todos', 'Válido', 'Por caducar', 'Caducado','Sin verificar']}
         valor={filtro}
         onCambio={setFiltro}
       />

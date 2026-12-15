@@ -4,7 +4,8 @@ export default function EtiquetaEstado({ estado }) {
   const clases = {
     'Válido': styles.valido,
     'Por caducar': styles.porCaducar,
-    'Caducado': styles.caducado
+    'Caducado': styles.caducado,
+    'Sin verificar': styles.sinVerificar
   }
 
   return (
