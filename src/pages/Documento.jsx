@@ -3,6 +3,7 @@ import useDocumento from '../hooks/useDocumento.js'
 import EtiquetaEstado from '../components/EtiquetaEstado.jsx'
 import Vacio from '../components/Vacio.jsx'
 import styles from './Documento.module.css'
+import iconoVolver from '../assets/iconos/volver.svg'
 
 export default function Documento({
   documentos,
@@ -24,8 +25,19 @@ export default function Documento({
   const desdeMisDocumentos = ubicacion.state?.origen === '/misdocs'
   const rutaVolver = desdeMisDocumentos ? '/misdocs' : '/'
   const textoVolver = desdeMisDocumentos
-    ? '← Volver a mis documentos'
-    : '← Volver a documentos'
+    ? 'Volver a mis documentos'
+    : 'Volver a documentos'
+
+  const enlaceVolver = (
+    <Link
+      to={rutaVolver}
+      className={styles.volver}
+      aria-label={textoVolver}
+      title={textoVolver}
+    >
+      <img src={iconoVolver} alt="" aria-hidden="true" />
+    </Link>
+  )
 
   if (cargando) {
     return <p role="status">Cargando documento...</p>
@@ -34,20 +46,15 @@ export default function Documento({
   if (!documento) {
     return (
       <section className={styles.seccion}>
+        {enlaceVolver}
         <Vacio icono="📄" texto="Documento no encontrado" />
-
-        <Link to={rutaVolver} className={styles.enlace}>
-          {textoVolver}
-        </Link>
       </section>
     )
   }
 
   return (
     <section className={styles.seccion}>
-      <Link to={rutaVolver} className={styles.enlace}>
-        {textoVolver}
-      </Link>
+      {enlaceVolver}
 
       <article className={styles.tarjeta}>
         <div className={styles.cuerpo}>
