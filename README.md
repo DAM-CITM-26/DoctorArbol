@@ -35,6 +35,18 @@ Después, abrir la dirección local que muestra Vite en el navegador.
 npm run lint
 npm run build
 ```
+### Pruebas unitarias
+
+Ejecutar todas las pruebas unitarias:
+
+npm test
+
+Ejecutar las pruebas mostrando el resultado individual de cada una:
+
+npm test -- --reporter=verbose
+
+Las pruebas se realizan con Vitest y los archivos `.test.js`
+se sitúan junto a las funciones que se quieren comprobar.
 
 ## Sprint 2
 
