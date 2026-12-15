@@ -25,26 +25,40 @@ export default function Proyectos({
   }
 
   return (
-    <section className={styles.seccion}>
+    <section
+      className={styles.seccion}
+      aria-labelledby="titulo-proyectos"
+    >
+      <header className={styles.cabecera}>
+        <p className={styles.contexto}>PROYECTOS</p>
+        <h2 id="titulo-proyectos" className={styles.titulo}>
+          Gestión de proyectos
+        </h2>
+      </header>
+
+      <div className={styles.lista}>
+        {proyectos.length === 0 ? (
+          <Vacio icono="🌳" texto="No hay proyectos" />
+        ) : (
+          proyectos.map((proyecto) => (
+            <TarjetaProyecto
+              key={proyecto.id}
+              proyecto={proyecto}
+              enRegla={proyectoEnRegla(proyecto, documentos, hoy)}
+            />
+          ))
+        )}
+      </div>
+
       <button
-        className="btn"
+        className={styles.botonCrear}
         type="button"
+        aria-label="Crear proyecto"
+        title="Crear proyecto"
         onClick={() => setFormularioAbierto(true)}
       >
-        ＋ Nuevo proyecto
+        <span aria-hidden="true">＋</span>
       </button>
-
-      {proyectos.length === 0 ? (
-        <Vacio icono="🌳" texto="No hay proyectos" />
-      ) : (
-        proyectos.map((proyecto) => (
-          <TarjetaProyecto
-            key={proyecto.id}
-            proyecto={proyecto}
-            enRegla={proyectoEnRegla(proyecto, documentos, hoy)}
-          />
-        ))
-      )}
 
       {formularioAbierto && (
         <PanelProyecto onCerrar={cerrarFormulario}>
