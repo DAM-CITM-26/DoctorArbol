@@ -380,7 +380,7 @@ De esta forma, cada componente tiene una responsabilidad
 concreta y la aplicación evita duplicar la lógica
 de carga de datos y de navegación.
 
-## Sprint 3 — Context y proyectos guardados
+## Sprint 3 — Arquitectura final de la aplicación
 
 ### Objetivo
 
@@ -458,18 +458,36 @@ que ya se utilizaban en los sprints anteriores.
 
 ```text
 StrictMode
-  Router
+  HashRouter
     GuardadosProvider
       App
         Layout
           EstadoCarga
             Outlet
               Inicio
+                Chips
+                ListaDocumentos
+                  FilaDocumento
+                    EtiquetaEstado
+                  Vacio
               Documento
+                EtiquetaEstado
+                Vacio
               Proyectos
                 TarjetaProyecto
+                Vacio
                 PanelProyecto
                   FormularioProyecto
+              MisDocumentos
+                ListaDocumentos
+                  FilaDocumento
+                    EtiquetaEstado
+                  Vacio
+                Vacio
+              NoEncontrado
+                Vacio
+          Navegacion
+```
 ```
 
 ### Flujo de creación de proyectos
@@ -494,3 +512,100 @@ StrictMode
 
 De esta forma se evita duplicar la lógica de guardado
 y se mantiene la arquitectura existente.
+
+### Props actualizadas en el Sprint 3
+
+| Componente | Props |
+| --- | --- |
+| Inicio | documentos, trabajadores, hoy |
+| Documento | documentos, trabajadores, proyectos, hoy, cargando |
+| Proyectos | proyectos, documentos, trabajadores, hoy, onCrearProyecto |
+| MisDocumentos | documentos, trabajadores, hoy |
+| ListaDocumentos | filas, vacio |
+| FilaDocumento | documento, trabajador, estado, fecha |
+| TarjetaProyecto | proyecto, enRegla |
+| FormularioProyecto | trabajadores, onCrear, onCancelar |
+| PanelProyecto | children, onCerrar |
+| Chips | opciones, valor, onCambio |
+| EtiquetaEstado | estado |
+| GuardadosProvider | children |
+
+App distribuye los datos mediante props y utiliza Context
+para acceder a los proyectos guardados y a la función
+de creación de proyectos.
+
+### Pantalla Mis documentos
+
+Archivo: `src/pages/MisDocumentos.jsx`
+
+Utiliza un trabajador de ejemplo con identificador 1.
+
+- Busca al trabajador mediante trabajadorPorId().
+- Filtra los documentos asociados a su identificador.
+- Calcula los documentos cuyo estado no es Válido.
+- Muestra un aviso mediante role="status".
+- Reutiliza ListaDocumentos y FilaDocumento.
+- Muestra Vacio si no encuentra al trabajador.
+
+Los documentos y avisos son valores derivados y no
+se almacenan en estados independientes.
+
+### Formulario de proyectos
+
+FormularioProyecto gestiona los campos del formulario
+y la selección de trabajadores mediante estados locales.
+
+PanelProyecto utiliza el elemento dialog, useRef y
+useEffect para gestionar la apertura y el cierre del panel.
+
+Proyectos controla la visibilidad del formulario mediante
+el estado formularioAbierto.
+
+El estado documental de cada proyecto se calcula mediante
+proyectoEnRegla(). Los documentos deben estar en estado
+Válido o Por caducar para que el proyecto esté en regla.
+
+Si no hay documentos asociados, la función devuelve true,
+siguiendo el comportamiento de la referencia.
+
+### Navegación desde la ficha individual
+
+FilaDocumento utiliza useLocation para identificar
+la pantalla de origen y transmite esta información
+mediante la propiedad state de Link.
+
+Documento recupera el origen mediante useLocation
+para volver a Documentos o Mis documentos.
+
+### Estado Sin verificar
+
+EtiquetaEstado permite representar cuatro estados:
+
+- Válido.
+- Por caducar.
+- Caducado.
+- Sin verificar.
+
+Inicio incorpora el filtro Sin verificar y
+FilaDocumento muestra Fecha no disponible cuando
+el documento no tiene fecha de caducidad.
+
+### CSS Modules
+
+Los componentes y pantallas utilizan archivos
+.module.css para gestionar sus estilos específicos.
+
+Los estilos globales se mantienen en index.css.
+
+Se incorporan las tipografías, colores e iconos
+necesarios para adaptar la interfaz al diseño de Figma.
+
+### Referencias del Sprint 3
+
+- Creación de proyectos: PR #33.
+- CSS Modules de proyectos: PR #34.
+- Context y persistencia: PR #36.
+- Mis documentos y avisos: PR #37.
+- Adaptación al diseño de Figma: PR #47.
+- CSS Modules comunes: PR #48.
+- Gestión de datos incompletos: PR #49.
