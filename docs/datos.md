@@ -26,8 +26,7 @@
 | `nombre` | Cadena de texto | `Curso de trabajos en altura` |
 | `tipo` | Cadena de texto | `Formación` |
 | `trabajadorId` | Número entero | `1` |
-| `caduca` | Cadena de texto con formato `AAAA-MM-DD` | `2027-03-16` |
-
+| `caduca` | Cadena de texto con formato `AAAA-MM-DD` o `null` | `2027-03-16` |
 ```json
 {
   "id": 1,
@@ -85,8 +84,11 @@ Sprint 1 y se incorpora el modelo Proyecto.
 El estado de un documento se calcula a partir de su
 fecha de caducidad y la fecha local de consulta.
 
-Un proyecto está en regla cuando ninguno de los
-documentos de sus trabajadores está caducado.
+Un proyecto está en regla cuando todos los documentos
+de sus trabajadores están en estado Válido o Por caducar.
+
+Si alguno está Caducado o Sin verificar, el proyecto
+se considera pendiente de documentación.
 
 ### API externa
 
@@ -101,10 +103,10 @@ con CORS abierto y sin necesidad de API key.
 
 | Endpoint | Datos | Pantallas que los utilizan |
 | --- | --- | --- |
-| `/workers` | Trabajadores | Documentos y ficha individual |
-| `/documents` | Documentos | Documentos, ficha individual y Proyectos |
+| `/workers` | Trabajadores | Documentos, ficha individual, Proyectos y Mis documentos |
+| `/documents` | Documentos | Documentos, ficha individual, Proyectos y Mis documentos |
 | `/projects` | Proyectos | Ficha individual y Proyectos |
-| `/documents/:id` | Documento individual | Disponible en la API, pero no utilizado en el Sprint 2 |
+| `/documents/:id` | Documento individual | Disponible en la API, pero no utilizado en la aplicación |
 
 La ficha individual obtiene el documento mediante su identificador,
 buscando en la colección de documentos previamente cargada.
@@ -242,9 +244,19 @@ sus resultados actualicen los estados de la aplicación.
 El hook se ejecuta desde App.jsx, que distribuye
 los datos mediante props a las pantallas.
 
-Los datos se solicitan al montar App y cuando se ejecuta
-la función reintentar(). Cambiar de pantalla no genera
-nuevas peticiones a la API.
+Desde el Sprint 3, useDatos recibe el parámetro necesitaDatos,
+calculado en App.jsx mediante useLocation().
+
+El efecto depende de intento y necesitaDatos.
+
+Las peticiones se realizan al acceder a una ruta que necesita
+datos y cuando se ejecuta la función reintentar().
+
+Navegar entre pantallas que necesitan datos no provoca nuevas
+peticiones mientras necesitaDatos mantenga el mismo valor.
+
+Si la ruta no necesita datos, el efecto no realiza peticiones
+y el hook devuelve cargando como false y error como null.
 
 Si alguna de las tres peticiones falla, Promise.all()
 rechaza la operación y el hook almacena el mensaje de error.
@@ -370,3 +382,48 @@ automáticamente los proyectos entre dispositivos.
 - Ausencia de datos almacenados.
 - JSON incorrecto.
 - JSON válido que no es un array.
+
+### Gestión de datos incompletos
+
+Tras el feedback de la Sprint Review 2, se modifica
+el adaptador de la API para gestionar la ausencia de
+determinados campos mediante los operadores ?. y ??.
+
+| Información ausente | Valor alternativo |
+| --- | --- |
+| Nombre | Nombre no disponible |
+| Puesto | Puesto no disponible |
+| Categoría | Categoría no disponible |
+| Cliente | Cliente no disponible |
+| Fecha de caducidad | null |
+
+Cuando la fecha de caducidad no está disponible,
+estadoDocumento() devuelve el estado Sin verificar.
+
+Los estados de los documentos son:
+
+| Estado | Condición |
+| --- | --- |
+| Válido | Faltan más de 30 días |
+| Por caducar | Faltan entre 0 y 30 días |
+| Caducado | La fecha de caducidad es anterior a hoy |
+| Sin verificar | No hay fecha de caducidad |
+
+La función fechaCorta() devuelve No disponible cuando
+no existe una fecha.
+
+No se inventan identificadores, relaciones ni fechas
+para completar los datos recibidos.
+
+La aplicación todavía no realiza una validación completa
+de la estructura de las respuestas de la API.
+
+### Referencias del Sprint 3
+
+- Context y persistencia de proyectos: PR #36.
+- Mis documentos y avisos: PR #37.
+- Pruebas unitarias de proyectos: PR #39.
+- Pruebas unitarias de filtrado: PR #41.
+- Pruebas unitarias de caducidad: PR #43.
+- Pruebas unitarias de trabajadores: PR #45.
+- Optimización de peticiones y datos incompletos: PR #49.
